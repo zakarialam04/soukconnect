@@ -11,6 +11,12 @@ Une entrée par usage en zone orange (et par usage notable en zone verte).
 | 2026-12-14 | TP2 | ChatGPT | Comprendre le fonctionnement du panier et la gestion des quantités | Explications et exemples de code sur les dictionnaires, le cumul des quantités et la vérification du stock | Conservation de la distinction entre vérification et réservation du stock | Tests unitaires à confirmer |
 | 2026-12-14 | TP2 | ChatGPT | Comprendre le cycle de vie d'une commande | Explications sur Enum, dataclass, les transitions d'état et suggestions de tests | Conservation du modèle de commande fourni dans le support du TP | Tests unitaires à confirmer |
 | 2026-12-14 | TP2 | ChatGPT | Modélise les produits et les paiements de SoukConnect en Python orienté objet | Distinction entre les produits et les moyens de paiement | Rejet du modèle proposé pour l'audit en raison des défauts de conception identifiés | Analyse statique et comparaison avec les principes SOLID |
+| 2026-12-19 | TP4 | ChatGPT | Comprendre les piles et les files chaînées | Explications et code des structures LIFO et FIFO | Adaptation aux conventions du projet | pytest |
+| 2026-12-19 | TP4 | ChatGPT | Implémenter le pattern Command avec deux piles | Code et explications sur l'annulation et le rétablissement | Déplacement des actions entre les piles uniquement après leur réussite | pytest |
+| 2026-12-19 | TP4 | ChatGPT | Comprendre l'indexation du catalogue par SKU | Utilisation des dictionnaires et des ensembles | Conservation des règles métier existantes | pytest |
+| 2026-12-19 | TP4 | ChatGPT | Résoudre les erreurs Ruff N818 et N999 | Correction du nom du fichier et exceptions ciblées aux règles Ruff | Conservation des noms de classes imposés par le TP | Ruff |
+| 2026-12-19 | TP4 | ChatGPT | Résoudre un problème d'importation circulaire | Utilisation de TYPE_CHECKING | Conservation des annotations sans imports circulaires | pytest |
+| 2026-12-19 | TP4 | ChatGPT | Interpréter les mesures de performance | Comparaison des temps expérimentaux et des complexités théoriques | Utilisation des mesures obtenues localement | Script mesure_tp4.py |
 
 ## Audit du code généré par l'IA — TP2
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:  # évite un import circulaire : produit.py importe cooperative.py
-    from soukconnect.produit import ProduitEnStock
+if TYPE_CHECKING:
+    from soukconnect.produit import Produit
 
 
 class Cooperative:
@@ -15,9 +15,11 @@ class Cooperative:
     def __init__(self, nom: str, ville: str):
         if not nom.strip():
             raise ValueError("Le nom de la coopérative est obligatoire")
+
         self._nom = nom.strip()
         self._ville = ville.strip()
-        self._produits: list[ProduitEnStock] = []
+        self._produits: list[Produit] = []
+        self._skus: set[str] = set()
 
     @property
     def nom(self) -> str:
@@ -28,17 +30,19 @@ class Cooperative:
         return self._ville
 
     @property
-    def produits(self) -> tuple[ProduitEnStock, ...]:
+    def produits(self) -> tuple[Produit, ...]:
         """Les produits publiés, en lecture seule (un tuple ne se modifie pas)."""
         return tuple(self._produits)
 
-    def publier(self, produit: ProduitEnStock) -> None:
-        """Ajoute un produit au catalogue de la coopérative."""
+    def publier(self, produit: Produit) -> None:
         if produit.cooperative is not self:
             raise ValueError("Ce produit appartient à une autre coopérative")
-        if any(p.sku == produit.sku for p in self._produits):  # recherche linéaire : O(n)
+
+        if produit.sku in self._skus:
             raise ValueError(f"Le SKU {produit.sku} est déjà publié")
+
         self._produits.append(produit)
+        self._skus.add(produit.sku)
 
     def valeur_stock(self) -> Decimal:
         return sum(
