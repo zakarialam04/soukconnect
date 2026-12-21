@@ -4,14 +4,18 @@ from decimal import Decimal
 import re
 from soukconnect.outils import arrondir
 import re
+from soukconnect.exceptions import CodePromoInvalide
 
 
 @dataclass(frozen=True)
 class CodePromo:
     code: str
     pourcentage: int
+    expire_le: date | None = None
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
+        if self.expire_le is not None and aujourd_hui > self.expire_le:
+            raise CodePromoInvalide("Le code promo est expiré")
         montant = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant)
 

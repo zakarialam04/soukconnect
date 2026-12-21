@@ -3,6 +3,7 @@ from decimal import Decimal
 import pytest
 
 from soukconnect.code_promo import CodePromo
+from soukconnect.exceptions import CodePromoInvalide
 
 AUJOURD_HUI = date(2026, 3, 15)
 
@@ -30,3 +31,13 @@ def test_un_pourcentage_hors_limites_est_refuse(pourcentage):
 def test_un_code_mal_forme_est_refuse(code):
     with pytest.raises(ValueError):
         CodePromo(code, 10)
+def test_un_code_expire_est_refuse():
+    code = CodePromo("RAMADAN15", 15, expire_le=date(2026, 3, 14))
+
+    with pytest.raises(CodePromoInvalide, match="expiré"):
+        code.remise(Decimal("300"), AUJOURD_HUI)
+
+
+def test_le_dernier_jour_le_code_est_encore_valide():
+    code = CodePromo("RAMADAN15", 15, expire_le=AUJOURD_HUI)
+    assert code.remise(Decimal("300"), AUJOURD_HUI) == Decimal("45.00")
