@@ -1,0 +1,12 @@
+from datetime import date
+from decimal import Decimal
+
+from soukconnect.code_promo import CodePromo
+
+AUJOURD_HUI = date(2026, 3, 15)
+
+
+def test_remise_de_10_pourcent_sur_200_dh():
+    assert CodePromo("BIENVENUE", 10).remise(
+        Decimal("200"), AUJOURD_HUI
+    ) == Decimal("20.00")
