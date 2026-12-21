@@ -41,3 +41,11 @@ def test_un_code_expire_est_refuse():
 def test_le_dernier_jour_le_code_est_encore_valide():
     code = CodePromo("RAMADAN15", 15, expire_le=AUJOURD_HUI)
     assert code.remise(Decimal("300"), AUJOURD_HUI) == Decimal("45.00")
+
+def test_le_montant_minimum_doit_etre_atteint():
+    code = CodePromo(
+        "GRANDPANIER", 20, montant_minimum=Decimal("500")
+    )
+
+    with pytest.raises(CodePromoInvalide, match="minimum"):
+        code.remise(Decimal("499.99"), AUJOURD_HUI)
