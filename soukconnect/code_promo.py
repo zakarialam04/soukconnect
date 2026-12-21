@@ -37,3 +37,12 @@ class CodePromo:
             raise ValueError(
                 "Le code doit contenir entre 4 et 20 lettres majuscules ou chiffres"
             )
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        remise = self.code.remise(montant, self.aujourd_hui)
+        return arrondir(montant - remise)
