@@ -17,6 +17,7 @@ Une entrée par usage en zone orange (et par usage notable en zone verte).
 | 2026-12-19 | TP4 | ChatGPT | Résoudre les erreurs Ruff N818 et N999 | Correction du nom du fichier et exceptions ciblées aux règles Ruff | Conservation des noms de classes imposés par le TP | Ruff |
 | 2026-12-19 | TP4 | ChatGPT | Résoudre un problème d'importation circulaire | Utilisation de TYPE_CHECKING | Conservation des annotations sans imports circulaires | pytest |
 | 2026-12-19 | TP4 | ChatGPT | Interpréter les mesures de performance | Comparaison des temps expérimentaux et des complexités théoriques | Utilisation des mesures obtenues localement | Script mesure_tp4.py |
+| 2026-12-21 | TP6 | pytest-cov | Mesure initiale de couverture du projet. | Configuration pytest-cov et rapport HTML. | Mesure réalisée avant le kata des codes promo. | 137 passed ; couverture 93.30 % ; seuil 80 % atteint. |
 
 ## Audit du code généré par l'IA — TP2
 
