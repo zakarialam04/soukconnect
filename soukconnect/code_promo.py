@@ -1,10 +1,10 @@
+import re
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-import re
-from soukconnect.outils import arrondir
-import re
+
 from soukconnect.exceptions import CodePromoInvalide
+from soukconnect.outils import arrondir
 
 
 @dataclass(frozen=True)
@@ -12,7 +12,7 @@ class CodePromo:
     code: str
     pourcentage: int
     expire_le: date | None = None
-    montant_minimum: Decimal = Decimal("0") 
+    montant_minimum: Decimal = Decimal("0")
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         if self.expire_le is not None and aujourd_hui > self.expire_le:
@@ -27,16 +27,12 @@ class CodePromo:
     def __post_init__(self) -> None:
         object.__setattr__(self, "code", self.code.strip().upper())
 
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "code", self.code.strip().upper())
-
         if not 1 <= self.pourcentage <= 50:
             raise ValueError("Le pourcentage doit être compris entre 1 et 50")
 
         if not re.fullmatch(r"[A-Z0-9]{4,20}", self.code):
-            raise ValueError(
-                "Le code doit contenir entre 4 et 20 lettres majuscules ou chiffres"
-            )
+            raise ValueError("Le code doit contenir entre 4 et 20 lettres majuscules ou chiffres")
+
 
 @dataclass(frozen=True)
 class RemiseCodePromo:

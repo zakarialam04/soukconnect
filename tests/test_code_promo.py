@@ -1,26 +1,27 @@
 from datetime import date
 from decimal import Decimal
+
 import pytest
+
 from soukconnect.code_promo import CodePromo, RemiseCodePromo
 from soukconnect.commande import Commande
-from soukconnect.panier import Panier
 from soukconnect.exceptions import CodePromoInvalide
+from soukconnect.panier import Panier
 
 AUJOURD_HUI = date(2026, 3, 15)
 
 
 def test_remise_de_10_pourcent_sur_200_dh():
-    assert CodePromo("BIENVENUE", 10).remise(
-        Decimal("200"), AUJOURD_HUI
-    ) == Decimal("20.00")
+    assert CodePromo("BIENVENUE", 10).remise(Decimal("200"), AUJOURD_HUI) == Decimal("20.00")
+
 
 def test_la_remise_est_arrondie_au_centime():
-    assert CodePromo("BIENVENUE", 10).remise(
-        Decimal("149.95"), AUJOURD_HUI
-    ) == Decimal("15.00")
+    assert CodePromo("BIENVENUE", 10).remise(Decimal("149.95"), AUJOURD_HUI) == Decimal("15.00")
+
 
 def test_le_code_est_normalise_en_majuscules():
     assert CodePromo("  ramadan15 ", 15).code == "RAMADAN15"
+
 
 @pytest.mark.parametrize("pourcentage", [0, 51, -5])
 def test_un_pourcentage_hors_limites_est_refuse(pourcentage):
@@ -32,6 +33,8 @@ def test_un_pourcentage_hors_limites_est_refuse(pourcentage):
 def test_un_code_mal_forme_est_refuse(code):
     with pytest.raises(ValueError):
         CodePromo(code, 10)
+
+
 def test_un_code_expire_est_refuse():
     code = CodePromo("RAMADAN15", 15, expire_le=date(2026, 3, 14))
 
@@ -43,17 +46,15 @@ def test_le_dernier_jour_le_code_est_encore_valide():
     code = CodePromo("RAMADAN15", 15, expire_le=AUJOURD_HUI)
     assert code.remise(Decimal("300"), AUJOURD_HUI) == Decimal("45.00")
 
+
 def test_le_montant_minimum_doit_etre_atteint():
-    code = CodePromo(
-        "GRANDPANIER", 20, montant_minimum=Decimal("500")
-    )
+    code = CodePromo("GRANDPANIER", 20, montant_minimum=Decimal("500"))
 
     with pytest.raises(CodePromoInvalide, match="minimum"):
         code.remise(Decimal("499.99"), AUJOURD_HUI)
 
-def test_la_commande_accepte_un_code_promo_comme_politique_de_remise(
-    youssef, huile
-):
+
+def test_la_commande_accepte_un_code_promo_comme_politique_de_remise(youssef, huile):
     panier = Panier(youssef)
     panier.ajouter(huile, 2)
 
