@@ -1,7 +1,9 @@
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
+import re
 from soukconnect.outils import arrondir
+import re
 
 
 @dataclass(frozen=True)
@@ -15,3 +17,14 @@ class CodePromo:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "code", self.code.strip().upper())
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "code", self.code.strip().upper())
+
+        if not 1 <= self.pourcentage <= 50:
+            raise ValueError("Le pourcentage doit être compris entre 1 et 50")
+
+        if not re.fullmatch(r"[A-Z0-9]{4,20}", self.code):
+            raise ValueError(
+                "Le code doit contenir entre 4 et 20 lettres majuscules ou chiffres"
+            )
